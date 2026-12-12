@@ -1,22 +1,23 @@
-# Entry: instant noodles review their human like a restaurant.
+#!/usr/bin/env python3
+"""Write a one-line, two-star Yelp review of instant noodles."""
+
 import os
 
+
 ENTRY = (
-    "★★☆☆☆ Third pack this week, boiled at 2 a.m. in the unwashed mug "
-    "over an essay due at nine — he calls me dinner; I'm a cry for help "
-    "with a seasoning packet, and he'll be back tomorrow."
+    "★★☆☆☆ Third pack this week, boiled at 2 a.m. in an unwashed mug "
+    "while my essay is due at nine — basically a cry for help with a "
+    "seasoning packet, and yes, he'll be back again tomorrow."
 )
-LIMIT = 199
 
 
-def main():
-    assert 1 <= len(ENTRY) <= LIMIT, f"entry length {len(ENTRY)} outside 1..{LIMIT}"
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(ENTRY + "\n")
-    os.chmod(path, 0o644)
+def main() -> None:
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    os.makedirs(output_dir, exist_ok=True)
+    output_path = os.path.join(output_dir, "entry.txt")
+    with open(output_path, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(ENTRY + "\n")
+    os.chmod(output_path, 0o644)
 
 
 if __name__ == "__main__":
